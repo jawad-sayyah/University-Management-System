@@ -22,14 +22,14 @@ export interface UserInput {
 export const userRepository = {
   async findAll(): Promise<UserRow[]> {
     const result = await pool.query<UserRow>(
-      `SELECT ${fields} FROM users ORDER BY user_id`,
+      `SELECT ${fields} FROM User ORDER BY user_id`,
     )
     return result.rows
   },
 
   async findById(id: number): Promise<UserRow | null> {
     const result = await pool.query<UserRow>(
-      `SELECT ${fields} FROM users WHERE user_id = $1`,
+      `SELECT ${fields} FROM User WHERE user_id = $1`,
       [id],
     )
     return result.rows[0] ?? null
@@ -37,7 +37,7 @@ export const userRepository = {
 
   async create({ email, password, role }: UserInput): Promise<UserRow> {
     const result = await pool.query<UserRow>(
-      `INSERT INTO users (email, password, role)
+      `INSERT INTO User (email, password, role)
        VALUES ($1, $2, $3)
        RETURNING ${fields}`,
       [email, password, role],
@@ -50,7 +50,7 @@ export const userRepository = {
     { email, password, role }: UserInput,
   ): Promise<UserRow | null> {
     const result = await pool.query<UserRow>(
-      `UPDATE users
+      `UPDATE User
        SET email = $1, password = $2, role = $3
        WHERE user_id = $4
        RETURNING ${fields}`,
@@ -61,7 +61,7 @@ export const userRepository = {
 
   async delete(id: number): Promise<boolean> {
     const result = await pool.query(
-      'DELETE FROM users WHERE user_id = $1',
+      'DELETE FROM User WHERE user_id = $1',
       [id],
     )
     return result.rowCount !== null && result.rowCount > 0
