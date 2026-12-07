@@ -11,6 +11,3 @@ instructorRoutes.get('/', instructorController.listInstructors) // get all (pagi
 instructorRoutes.get('/:id', instructorController.getInstructorById) // get one
 instructorRoutes.put('/:id', instructorController.updateInstructor) // update
 instructorRoutes.delete('/:id', instructorController.deleteInstructor) // delete
-
-// Later, when the auth middleware exists, protection is added here, e.g.:
-// instructorRoutes.post('/', authenticate, authorize('admin'), instructorController.createInstructor)
