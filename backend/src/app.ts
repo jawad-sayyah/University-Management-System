@@ -2,8 +2,10 @@ import cors from 'cors'
 import express from 'express'
 import helmet from 'helmet'
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js'
+import { courseRoutes } from './modules/course/courseRoutes.js'
 import { instructorRoutes } from './modules/instructors/instructorRoutes.js'
 import { paymentRoutes } from './modules/payments/paymentRoutes.js'
+import { sessionRoutes } from './modules/session/sessionRoutes.js'
 import { staffRoutes } from './modules/staff/staffRoutes.js'
 
 // app.ts BUILDS the Express app. server.ts STARTS it.
@@ -22,6 +24,8 @@ app.get('/api/health', (_req, res) => {
 app.use('/api/instructors', instructorRoutes)
 app.use('/api/staff', staffRoutes)
 app.use('/api/payments', paymentRoutes)
+app.use('/api/courses', courseRoutes)
+app.use('/api/sessions', sessionRoutes)
 
 // ---------- Errors (must be LAST) ----------
 app.use(notFoundHandler) // no route matched -> 404
