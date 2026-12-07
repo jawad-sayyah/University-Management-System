@@ -1,6 +1,6 @@
 // Run parameterized SQL and return database results
 
-import { pool } from '../../db/database'
+import { pool } from '../../db/database.js'
 import type { QueryResultRow } from 'pg'
 
 const fields =
@@ -35,14 +35,14 @@ export const userRepository = {
     return result.rows[0] ?? null
   },
 
-  async create({ email, password, role }: UserInput): Promise<UserRow> {
+  async create({ email, password, role }: UserInput): Promise<UserRow | null> {
     const result = await pool.query<UserRow>(
       `INSERT INTO User (email, password, role)
        VALUES ($1, $2, $3)
        RETURNING ${fields}`,
       [email, password, role],
     )
-    return result.rows[0]
+    return result.rows[0] ?? null
   },
 
   async update(

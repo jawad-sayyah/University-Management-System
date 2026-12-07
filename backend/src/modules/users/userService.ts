@@ -1,21 +1,21 @@
 // Validate data and enforce application rules
 
 import { z } from 'zod'
-import { HttpError } from '../../errors/httpError'
-import { userRepository } from './userRepository'
-import type { UserInput, UserRow } from './userRepository'
+import { HttpError } from '../../errors/httpError.js'
+import { userRepository } from './userRepository.js'
+import type { UserInput, UserRow } from './userRepository.js'
 
 // Schema to validate user payload and enforce rules
 const userSchema = z.object({
   email: z
-    .string({ required_error: 'Email is required.' })
+    .string({error: 'Email is required.' })
     .trim()
     .toLowerCase()
     .email('Email must be a valid email address.')
     .max(255, 'Email must not exceed 255 characters.'),
 
   password: z
-    .string({ required_error: 'Password is required.' })
+    .string({error: 'Password is required.' })
     .min(8, 'Password must contain at least 8 characters.')
     .max(128, 'Password must contain at most 128 characters.')
     .regex(/[A-Z]/, 'Password must include an uppercase letter.')
@@ -24,7 +24,7 @@ const userSchema = z.object({
     .regex(/[^A-Za-z0-9]/, 'Password must include a special character.'),
 
   role: z.enum(['user', 'admin', 'staff'], {
-    errorMap: () => ({ message: 'Role must be either "user", "admin", or "staff".' }),
+    error: () => 'Role must be either "user", "admin", or "staff".',
   }),
 })
 
@@ -74,7 +74,10 @@ export const userService = {
   },
 
   // Validate incoming data and create a new User record
-  async create(input: unknown): Promise<UserRow> {
+  async create(input: unknown): Promise<UserRow | null> {
+    if (!input) {
+      throw new HttpError(400, 'Missing user input.')
+    }
     return userRepository.create(validateUser(input))
   },
 
@@ -82,7 +85,7 @@ export const userService = {
   async update(
     value: string | string[],
     input: unknown,
-  ): Promise<UserRow> {
+  ): Promise<UserRow | null> {
     const id = parseId(value)
     const user = validateUser(input)
     const updatedUser = await userRepository.update(id, user)

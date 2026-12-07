@@ -1,7 +1,7 @@
 // Match HTTP methods and paths to controller functions
 
 import { Router } from 'express'
-import {userController } from './userController.ts'
+import {userController } from './userController.js'
 
 export const userRoutes: Router = Router()
 
