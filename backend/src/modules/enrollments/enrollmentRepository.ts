@@ -11,14 +11,14 @@ export interface EnrollmentRow extends QueryResultRow {
   studentId: number;
   sessionId: number;
   coursePrice: number;
-  grade: number | null;
+  grade?: number;
 }
 
 export interface EnrollmentInput {
   studentId: number;
   sessionId: number;
   coursePrice: number;
-  grade: number | null;
+  grade?: number;
 }
 
 export const enrollmentRepository = {

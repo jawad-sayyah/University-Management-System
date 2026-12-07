@@ -11,20 +11,20 @@ export interface StudentRow extends QueryResultRow {
   userId: number;
   firstName: string;
   lastName: string;
-  phone: string | null;
-  dateOfBirth: Date | null;
-  gender: string | null;
-  enrollmentDate: Date | null;
+  phone?: string;
+  dateOfBirth?: Date;
+  gender?: string;
+  enrollmentDate?: Date;
 }
 
 export interface StudentInput {
   userId: number;
   firstName: string;
   lastName: string;
-  phone: string | null;
-  dateOfBirth: Date | null;
-  gender: string | null;
-  enrollmentDate: Date | null;
+ phone?: string;
+  dateOfBirth?: Date;
+  gender?: string;
+  enrollmentDate?: Date;
 }
 
 export const studentRepository = {
