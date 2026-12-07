@@ -1,25 +1,25 @@
 // Validate data and enforce application rules
 
 import { z } from 'zod'
-import { HttpError } from '../../errors/httpError'
-import { studentRepository } from './studentRepository'
-import type { StudentInput, StudentRow } from './studentRepository'
+import { HttpError } from '../../errors/httpError.js'
+import { studentRepository } from './studentRepository.js'
+import type { StudentInput, StudentRow } from './studentRepository.js'
 
 // Schema to validate student payload and enforce rules
 const studentSchema = z.object({
   userId: z
-    .number({ required_error: 'User id is required.' })
+    .number({ error: 'User id is required.' })
     .int('User id must be an integer.')
     .positive('User id must be a positive integer.'),
 
   firstName: z
-    .string({ required_error: 'First name is required.' })
+    .string({ error: 'First name is required.' })
     .trim()
     .min(1, 'First name must contain at least 1 character.')
     .max(100, 'First name must contain at most 100 characters.'),
 
   lastName: z
-    .string({ required_error: 'Last name is required.' })
+    .string({ error: 'Last name is required.' })
     .trim()
     .min(1, 'Last name must contain at least 1 character.')
     .max(100, 'Last name must contain at most 100 characters.'),
@@ -31,13 +31,13 @@ const studentSchema = z.object({
     .max(30, 'Phone number is too long.')
     .nullable()
     .optional()
-    .transform((val) => val ?? null),
+    .transform((val: string | null | undefined) => val ?? null),
 
-  dateOfBirth: z
-    .coerce.date({ invalid_type_error: 'Date of birth must be a valid date.' })
+  dateOfBirth: z.coerce
+    .date({ error: 'Date of birth must be a valid date.' })
     .nullable()
     .optional()
-    .transform((val) => val ?? null),
+    .transform((val: Date | null | undefined) => val ?? null),
 
   gender: z
     .string()
@@ -46,13 +46,13 @@ const studentSchema = z.object({
     .max(30, 'Gender must contain at most 30 characters.')
     .nullable()
     .optional()
-    .transform((val) => val ?? null),
+    .transform((val: string | null | undefined) => val ?? null),
 
-  enrollmentDate: z
-    .coerce.date({ invalid_type_error: 'Enrollment date must be a valid date.' })
+  enrollmentDate: z.coerce
+    .date({ error: 'Enrollment date must be a valid date.' })
     .nullable()
     .optional()
-    .transform((val) => val ?? null),
+    .transform((val: Date | null | undefined) => val ?? null),
 })
 
 // Validates and converts a route/query ID parameter into a positive safe integer
@@ -72,6 +72,10 @@ function parseId(value: string | string[]): number {
 
 // Validates untrusted request input using Zod and returns a StudentInput payload
 function validateStudent(input: unknown): StudentInput {
+  if (typeof input !== 'object' || input === null) {
+    throw new HttpError(400, 'Missing student input.')
+  }
+
   const result = studentSchema.safeParse(input)
 
   if (!result.success) {
@@ -101,7 +105,7 @@ export const studentService = {
   },
 
   // Validate incoming data and create a new Student record
-  async create(input: unknown): Promise<StudentRow> {
+  async create(input: unknown): Promise<StudentRow | null> {
     return studentRepository.create(validateStudent(input))
   },
 
