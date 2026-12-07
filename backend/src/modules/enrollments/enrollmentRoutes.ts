@@ -1,7 +1,7 @@
 // Match HTTP methods and paths to controller functions
 
 import { Router } from 'express'
-import {enrollmentController } from './enrollmentController'
+import {enrollmentController } from './enrollmentController.js'
 
 export const enrollmentRoutes: Router = Router()
     

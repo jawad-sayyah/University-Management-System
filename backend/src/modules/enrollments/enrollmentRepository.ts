@@ -1,6 +1,6 @@
 // Run parameterized SQL and return database results
 
-import { pool } from "../../db/database";
+import { pool } from "../../db/database.js";
 import type { QueryResultRow } from "pg";
 
 const fields =
@@ -42,14 +42,14 @@ export const enrollmentRepository = {
     sessionId,
     coursePrice,
     grade,
-  }: EnrollmentInput): Promise<EnrollmentRow> {
+  }: EnrollmentInput): Promise<EnrollmentRow | null> {
     const result = await pool.query<EnrollmentRow>(
       `INSERT INTO Enrollment (student_id, session_id, course_price, grade)
        VALUES ($1, $2, $3, $4)
        RETURNING ${fields}`,
       [studentId, sessionId, coursePrice, grade],
     );
-    return result.rows[0];
+    return result.rows[0] ?? null;
   },
 
   async update(

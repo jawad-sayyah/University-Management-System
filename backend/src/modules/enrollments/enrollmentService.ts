@@ -1,34 +1,37 @@
 // Validate data and enforce application rules
 
 import { z } from 'zod'
-import { HttpError } from '../../errors/httpError'
-import { enrollmentRepository } from './enrollmentRepository'
-import type { EnrollmentInput, EnrollmentRow } from './enrollmentRepository'
+import { HttpError } from '../../errors/httpError.js'
+import { enrollmentRepository } from './enrollmentRepository.js'
+import type { EnrollmentInput, EnrollmentRow } from './enrollmentRepository.js'
 
 // Schema to validate enrollment payload and enforce rules
 const enrollmentSchema = z.object({
   studentId: z
-    .number({ required_error: 'Student id is required.' })
+    .number({ error: 'Student id is required and must be a number.' })
     .int('Student id must be an integer.')
     .positive('Student id must be a positive integer.'),
 
   sessionId: z
-    .number({ required_error: 'Session id is required.' })
+    .number({ error: 'Session id is required and must be a number.' })
     .int('Session id must be an integer.')
     .positive('Session id must be a positive integer.'),
 
   coursePrice: z
-    .number({ required_error: 'Course price is required.' })
-    .finite('Course price must be a valid number.')
+    .number({ error: 'Course price is required and must be a number.' })
     .nonnegative('Course price must be a non-negative number.')
     .refine(
-      (val: number) => Number.isInteger(Number((val * 100).toFixed(6))),
-      'Course price must have at most 2 decimal places.',
+      (val: number) =>
+        Number.isFinite(val) && Number.isInteger(Number((val * 100).toFixed(6))),
+      'Course price must be a valid number with at most 2 decimal places.',
     ),
 
   grade: z
-    .number({ invalid_type_error: 'Grade must be a number.' })
-    .finite('Grade must be a valid number.')
+    .number({ error: 'Grade must be a number.' })
+    .refine(
+      (val: number) => Number.isFinite(val),
+      'Grade must be a valid number.',
+    )
     .min(0, 'Grade must be at least 0.')
     .max(100, 'Grade must be at most 100.')
     .nullable()
@@ -82,7 +85,7 @@ export const enrollmentService = {
   },
 
   // Validate incoming data and create a new Enrollment record
-  async create(input: unknown): Promise<EnrollmentRow> {
+  async create(input: unknown): Promise<EnrollmentRow | null> {
     return enrollmentRepository.create(validateEnrollment(input))
   },
 
