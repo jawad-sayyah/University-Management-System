@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 6c6750a0-320a-4159-8fe1-d8a99f732105
+
+localResources:
+  collections:
+    - ../backend/University Management System
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/University Management System: 186f6f4f-c882-45fb-bcf4-6a8bff458fa4

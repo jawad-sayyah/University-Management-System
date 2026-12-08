@@ -1,0 +1,12 @@
+$kind: collection
+description: Postman Collection for University Management System REST API
+variables:
+  baseUrl: http://localhost:3000/api
+  token: ""
+  id: "1"
+auth:
+  - id: 014670ca-0e12-49b0-ae1e-b432d4e31cd5
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{token}}"

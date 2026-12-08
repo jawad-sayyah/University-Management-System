@@ -31,7 +31,7 @@ app.get('/api/health', (_req, res) => {
 app.use('/api/instructors', instructorRoutes)
 app.use('/api/staff', staffRoutes)
 app.use('/api/payments', paymentRoutes)
-app.use('/api/courses', courseRoutes)
+app.use('/api/courses',courseRoutes)
 app.use('/api/sessions', sessionRoutes)
 
 // ---------- Errors (must be LAST) ----------

@@ -2,11 +2,13 @@
 
 import { Router } from 'express'
 import {enrollmentController } from './enrollmentController.js'
+import { authenticate } from '../../middleware/authenticate.js';
+import { authorizeAdmin } from '../../middleware/authorize.js';
 
 export const enrollmentRoutes: Router = Router()
     
-enrollmentRoutes.get('/', enrollmentController.list)
-enrollmentRoutes.get('/:id', enrollmentController.get)
-enrollmentRoutes.post('/', enrollmentController.create)
-enrollmentRoutes.put('/:id', enrollmentController.update)
-enrollmentRoutes.delete('/:id', enrollmentController.delete)
+enrollmentRoutes.get('/',authenticate, authorizeAdmin, enrollmentController.list)
+enrollmentRoutes.get('/:id', authenticate, enrollmentController.get)
+enrollmentRoutes.post('/', authenticate, enrollmentController.create)
+enrollmentRoutes.put('/:id', authenticate, enrollmentController.update)
+enrollmentRoutes.delete('/:id', authenticate,authorizeAdmin, enrollmentController.delete)

@@ -2,11 +2,12 @@
 
 import { Router } from 'express'
 import {studentController } from './studentController.js'
-
+import { authenticate } from '../../middleware/authenticate.js';
+import { authorizeAdmin } from '../../middleware/authorize.js';
 export const studentRoutes: Router = Router()
 
-studentRoutes.get('/', studentController.list)
-studentRoutes.get('/:id', studentController.get)
-studentRoutes.post('/', studentController.create)
-studentRoutes.put('/:id', studentController.update)
-studentRoutes.delete('/:id', studentController.delete)
+studentRoutes.get('/', authorizeAdmin,authenticate, studentController.list)
+studentRoutes.get('/:id', authenticate, studentController.get)
+studentRoutes.post('/', authenticate,  studentController.create)
+studentRoutes.put('/:id', authenticate, studentController.update)
+studentRoutes.delete('/:id', authenticate, authorizeAdmin, studentController.delete)
